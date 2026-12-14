@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#141118" />
+  <title>Museum Diorama</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="c"></canvas>
+    <div id="hud">
+      <span id="timer">18</span>
+      <span id="phase">LOBBY</span>
+    </div>
+    <div id="lobby" class="panel">
+      <h1>MUSEUM DIORAMA</h1>
+      <p class="sub">hide in the hall · seek in the light</p>
+      <p id="room" class="room"></p>
+      <button type="button" id="play" class="primary">Enter gallery</button>
+    </div>
+    <div id="focus" class="focus hidden" aria-hidden="true">
+      <div class="wall">
+        <div class="frames">
+          <div class="frame a"></div>
+          <div class="frame b"></div>
+          <div class="frame c"></div>
+        </div>
+        <div id="silhouette" class="silhouette"></div>
+      </div>
+      <p id="focusHint" class="focus-hint"></p>
+    </div>
+    <div id="result" class="panel hidden">
+      <h2 id="resultTitle">RESULT</h2>
+      <button type="button" id="again" class="primary">Another round</button>
+    </div>
+    <div id="joystick" class="joystick hidden"><div id="knob"></div></div>
+    <div id="radial" class="radial hidden">
+      <button type="button" data-a="prev" class="r">◀ slot</button>
+      <button type="button" data-a="next" class="r">slot ▶</button>
+      <button type="button" data-a="poseL" class="r">↺ pose</button>
+      <button type="button" data-a="poseR" class="r">pose ↻</button>
+      <button type="button" data-a="lock" class="r lock">lock</button>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
