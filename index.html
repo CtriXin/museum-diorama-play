@@ -4,47 +4,34 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="theme-color" content="#141118" />
+  <meta name="theme-color" content="#0a090c" />
   <title>Museum Diorama</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div id="app">
-    <canvas id="c"></canvas>
-    <div id="hud">
-      <span id="timer">18</span>
-      <span id="phase">LOBBY</span>
-    </div>
-    <div id="lobby" class="panel">
-      <h1>MUSEUM DIORAMA</h1>
-      <p class="sub">hide in the hall · seek in the light</p>
+  <canvas id="c"></canvas>
+  <div id="ui">
+    <header id="hud">
+      <div class="timer-wrap"><span id="timer">18</span><span class="timer-label">sec</span></div>
+      <p id="phase">Gallery</p>
+    </header>
+    <div id="lobby" class="sheet">
+      <p class="eyebrow">Night at the museum</p>
+      <h1>Museum<br /><em>Diorama</em></h1>
+      <p class="lede">Blend into the hall. The Curator hunts by spotlight.</p>
       <p id="room" class="room"></p>
-      <button type="button" id="play" class="primary">Enter gallery</button>
+      <button type="button" id="play" class="btn-gold">Step inside</button>
     </div>
-    <div id="focus" class="focus hidden" aria-hidden="true">
-      <div class="wall">
-        <div class="frames">
-          <div class="frame a"></div>
-          <div class="frame b"></div>
-          <div class="frame c"></div>
-        </div>
-        <div id="silhouette" class="silhouette"></div>
-      </div>
-      <p id="focusHint" class="focus-hint"></p>
+    <div id="result" class="sheet hidden">
+      <h2 id="resultTitle">Caught</h2>
+      <p id="resultSub" class="lede"></p>
+      <button type="button" id="again" class="btn-gold">Once more</button>
     </div>
-    <div id="result" class="panel hidden">
-      <h2 id="resultTitle">RESULT</h2>
-      <button type="button" id="again" class="primary">Another round</button>
-    </div>
-    <div id="joystick" class="joystick hidden"><div id="knob"></div></div>
-    <div id="radial" class="radial hidden">
-      <button type="button" data-a="prev" class="r">◀ slot</button>
-      <button type="button" data-a="next" class="r">slot ▶</button>
-      <button type="button" data-a="poseL" class="r">↺ pose</button>
-      <button type="button" data-a="poseR" class="r">pose ↻</button>
-      <button type="button" data-a="lock" class="r lock">lock</button>
-    </div>
-  </div>
-  <script src="game.js"></script>
+    <p id="hint" class="hint hidden"></p>
+  </motion.div>
+  <script src="game.js?v=2"></script>
 </body>
 </html>
